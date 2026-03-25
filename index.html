@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ТУНЕЛЬ — готово</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            text-align: center;
+            padding: 40px 20px;
+            background: #f5f5f5;
+        }
+        .card {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 24px;
+            padding: 40px 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        h1 { font-size: 48px; margin: 0 0 20px; }
+        p { font-size: 18px; color: #333; margin: 20px 0; }
+        .check { font-size: 64px; margin: 20px 0; }
+        .footer { margin-top: 30px; font-size: 14px; color: #888; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="check">✅</div>
+        <h1>ГОТОВО</h1>
+        <p>Ссылка для подключения скопирована в буфер обмена</p>
+        <p>📱 Открой приложение Streisand / Hiddify →<br>
+        <strong>«Import from clipboard»</strong> → Connect</p>
+        <div class="footer">ТУНЕЛЬ VPN</div>
+    </div>
+
+    <script>
+        const vpnLink = "vless://4630e8cf-e70a-4994-a59e-56803f04b37d@185.229.251.157:443?type=grpc&encryption=none&serviceName=&authority=&mode=multi&security=reality&pbk=Q5hf7G-UEeWa24xk_WR0bHUN-2ntQP8P8BLZcjICPnk&fp=firefox&sni=ya.ru&sid=fffffffffffF&spx=%2F#LTE-lycx23m6";
+
+        navigator.clipboard.writeText(vpnLink);
+    </script>
+</body>
+</html>
