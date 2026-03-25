@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ТУНЕЛЬ — готово</title>
+    <title>ТУНЕЛЬ</title>
     <style>
         body {
             font-family: system-ui, -apple-system, sans-serif;
@@ -19,26 +19,80 @@
             padding: 40px 20px;
             box-shadow: 0 4px 20px rgba(0,0,0,0.1);
         }
-        h1 { font-size: 48px; margin: 0 0 20px; }
-        p { font-size: 18px; color: #333; margin: 20px 0; }
-        .check { font-size: 64px; margin: 20px 0; }
-        .footer { margin-top: 30px; font-size: 14px; color: #888; }
+        h1 { font-size: 36px; margin: 0 0 20px; }
+        .button {
+            background: #0066cc;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 12px;
+            margin: 20px 0;
+            cursor: pointer;
+            width: 80%;
+            font-weight: bold;
+        }
+        .button:active {
+            background: #004999;
+        }
+        .status {
+            margin: 15px 0;
+            font-size: 16px;
+            color: green;
+        }
+        .footer {
+            margin-top: 30px;
+            font-size: 14px;
+            color: #888;
+        }
+        .step {
+            text-align: left;
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+        .step p {
+            margin: 8px 0;
+            font-size: 14px;
+        }
     </style>
 </head>
 <body>
     <div class="card">
-        <div class="check">✅</div>
-        <h1>ГОТОВО</h1>
-        <p>Ссылка для подключения скопирована в буфер обмена</p>
-        <p>📱 Открой приложение Streisand / Hiddify →<br>
-        <strong>«Import from clipboard»</strong> → Connect</p>
+        <h1>🚇 ТУНЕЛЬ</h1>
+        
+        <button class="button" id="copyBtn">📋 Нажми, чтобы скопировать ссылку</button>
+        
+        <div id="status" class="status"></div>
+        
+        <div class="step">
+            <p><strong>Как подключиться:</strong></p>
+            <p>1️⃣ Нажми на кнопку выше — ссылка скопируется</p>
+            <p>2️⃣ Открой приложение <strong>Streisand</strong> или <strong>Hiddify</strong></p>
+            <p>3️⃣ Нажми <strong>«Import from clipboard»</strong> (Добавить из буфера)</p>
+            <p>4️⃣ Нажми <strong>Connect</strong></p>
+        </div>
+        
         <div class="footer">ТУНЕЛЬ VPN</div>
     </div>
 
     <script>
         const vpnLink = "vless://4630e8cf-e70a-4994-a59e-56803f04b37d@185.229.251.157:443?type=grpc&encryption=none&serviceName=&authority=&mode=multi&security=reality&pbk=Q5hf7G-UEeWa24xk_WR0bHUN-2ntQP8P8BLZcjICPnk&fp=firefox&sni=ya.ru&sid=fffffffffffF&spx=%2F#LTE-lycx23m6";
 
-        navigator.clipboard.writeText(vpnLink);
+        const copyBtn = document.getElementById('copyBtn');
+        const statusDiv = document.getElementById('status');
+
+        copyBtn.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(vpnLink);
+                statusDiv.innerHTML = '✅ Ссылка скопирована! Теперь открой приложение и нажми Import from clipboard';
+                statusDiv.style.color = 'green';
+            } catch (err) {
+                statusDiv.innerHTML = '❌ Не удалось скопировать. Попробуй скопировать вручную:';
+                statusDiv.style.color = 'red';
+            }
+        });
     </script>
 </body>
 </html>
